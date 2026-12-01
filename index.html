@@ -160,8 +160,8 @@ select.lvfield{appearance:none;-webkit-appearance:none;background-image:url("dat
   <div class="launchers">
     <button class="launch" data-open="product">
       <span class="tag">POPUP 1</span>
-      <h2>ARK Melts &mdash; 10% Off</h2>
-      <p>Email &rarr; Phone &rarr; Success. Close it to see the small teaser tab.</p>
+      <h2>Holiday welcome &mdash; an extra 10% off</h2>
+      <p>Preview the Winter Sale email offer and optional text signup.</p>
       <span class="go">Open</span>
     </button>
     <button class="launch" data-open="leaving">
@@ -323,7 +323,7 @@ select.lvfield{appearance:none;-webkit-appearance:none;background-image:url("dat
   }
   document.querySelectorAll('.launch').forEach(function(b){
     b.addEventListener('click', function(){
-      if(b.dataset.open==='product'){ open('product'); }
+      if(b.dataset.open==='product'){ location.href='preview-en.html#popup=p1&step=email'; }
       else open('leaving');
     });
   });
