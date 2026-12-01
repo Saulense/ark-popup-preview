@@ -1,5 +1,5 @@
 (()=>{'use strict';
- const $=id=>document.getElementById(id),names={p1:'ARK Melts',p2:'Leaving already'};
+ const $=id=>document.getElementById(id),names={p1:'Welcome signup',p2:'Leaving already'};
  const count=n=>new Intl.NumberFormat('en-US').format(n),safe=n=>Number.isSafeInteger(n)&&n>=0;
  let selected='p1',device='desktop',step='email',lang='en',channel='email',manifest=null,data=null,period=null,loaded=false,resetCount=0;
  function nav(view){if(!['performance','popups','changes'].includes(view))view='performance';for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==view;for(const b of document.querySelectorAll('[data-nav]')){if(b.dataset.nav===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}$('breadcrumb').textContent='Overview / '+({performance:'Performance',popups:'Popups',changes:'Changes & learning'}[view]);history.replaceState(null,'','#'+view);if(view==='popups')renderPreview();}
@@ -12,8 +12,8 @@
   for(const b of document.querySelectorAll('[data-device]'))b.setAttribute('aria-pressed',String(b.dataset.device===device));
   for(const b of document.querySelectorAll('[data-step]'))b.setAttribute('aria-pressed',String(b.dataset.step===step));
   $('channelControl').hidden=step!=='success';
-  const frame=$('preview'),url=`preview-${lang}.html?v=9#popup=${selected}&step=${step}&channel=${channel}`;
-  if(!loaded||frame.dataset.url!==url||reset){frame.src=reset?url.replace('?v=9','?v=9&reset='+(++resetCount)):url;frame.dataset.url=url;loaded=true;}
+  const frame=$('preview'),url=`preview-${lang}.html?v=10#popup=${selected}&step=${step}&channel=${channel}`;
+  if(!loaded||frame.dataset.url!==url||reset){frame.src=reset?url.replace('?v=10','?v=10&reset='+(++resetCount)):url;frame.dataset.url=url;loaded=true;}
   frame.title=names[selected]+' '+device+' '+step+' preview';
   $('previewRule').textContent=selected==='p1'?'10 active seconds · eligible pages · desktop + mobile':device==='mobile'?'Mobile upward exit · 45s browsing · 30s after welcome closes':'Desktop exit · 45s browsing · 30s after welcome closes';size();
  }
@@ -23,8 +23,8 @@
  $('successChannel').onchange=()=>{channel=$('successChannel').value;renderPreview();};
  $('language').onchange=()=>{lang=$('language').value;renderPreview();};$('reopen').onclick=()=>renderPreview(true);
  new ResizeObserver(size).observe($('stage'));
- window.addEventListener('message',e=>{if(e.source!==$('preview').contentWindow||e.data?.type!=='ark-preview-step'||!['email','phone','success'].includes(e.data.step))return;step=e.data.step;channel=e.data.channel==='sms'?'sms':'email';$('successChannel').value=channel;$('channelControl').hidden=step!=='success';for(const b of document.querySelectorAll('[data-step]'))b.setAttribute('aria-pressed',String(b.dataset.step===step));$('preview').dataset.url=`preview-${lang}.html?v=9#popup=${selected}&step=${step}&channel=${channel}`;});
- fetch('preview-manifest.json?v=9',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(m=>{if(!/^[a-f0-9]{64}$/.test(m.sourceSHA256)||!Number.isFinite(Date.parse(m.capturedAt)))throw Error();manifest=m;$('snapshot').textContent='Captured '+new Date(m.capturedAt).toLocaleString('en-GB',{timeZone:'UTC'})+' UTC · Theme '+m.themeId+' · '+m.formVersion+' · source '+m.sourceSHA256.slice(0,12)+'. Preview actions are simulated and never write to Shopify or Klaviyo.';$('p1Status').textContent=m.popups.p1.enabled?'Enabled · 10-second welcome':'Disabled in captured settings';$('p2Status').textContent=m.popups.p2.enabled?'Enabled · desktop + mobile second chance':'Disabled in captured settings';}).catch(()=>{$('snapshot').textContent='Snapshot metadata unavailable. Do not assume this preview is current.';$('p1Status').textContent=$('p2Status').textContent='Status unavailable';});
+ window.addEventListener('message',e=>{if(e.source!==$('preview').contentWindow||e.data?.type!=='ark-preview-step'||!['email','phone','success'].includes(e.data.step))return;step=e.data.step;channel=e.data.channel==='sms'?'sms':'email';$('successChannel').value=channel;$('channelControl').hidden=step!=='success';for(const b of document.querySelectorAll('[data-step]'))b.setAttribute('aria-pressed',String(b.dataset.step===step));$('preview').dataset.url=`preview-${lang}.html?v=10#popup=${selected}&step=${step}&channel=${channel}`;});
+ fetch('preview-manifest.json?v=10',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(m=>{if(!/^[a-f0-9]{64}$/.test(m.sourceSHA256)||!Number.isFinite(Date.parse(m.capturedAt)))throw Error();manifest=m;$('snapshot').textContent='Captured '+new Date(m.capturedAt).toLocaleString('en-GB',{timeZone:'UTC'})+' UTC · Theme '+m.themeId+' · '+m.formVersion+' · source '+m.sourceSHA256.slice(0,12)+'. Preview actions are simulated and never write to Shopify or Klaviyo.';$('p1Status').textContent=m.popups.p1.enabled?'Winter Sale draft · 10-second welcome':'Disabled in captured settings';$('p2Status').textContent=m.popups.p2.enabled?'Enabled · desktop + mobile second chance':'Disabled in captured settings';}).catch(()=>{$('snapshot').textContent='Snapshot metadata unavailable. Do not assume this preview is current.';$('p1Status').textContent=$('p2Status').textContent='Status unavailable';});
  function cell(tr,text,cls){const td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;tr.append(td);return td;}
  function rate(a,v,covered=true){return covered&&safe(a)&&safe(v)&&v>0&&a<=v?(a/v*100).toFixed(1)+'%':'—';}
  function render(d,r){
