@@ -2,7 +2,7 @@
  const $=id=>document.getElementById(id),names={p1:'Welcome signup',p2:'Leaving already'};
  const count=n=>new Intl.NumberFormat('en-US').format(n),safe=n=>Number.isSafeInteger(n)&&n>=0;
  let selected='p1',device='desktop',step='email',lang='en',channel='email',manifest=null,data=null,period=null,loaded=false,resetCount=0;
- function nav(view){if(!['performance','popups','changes'].includes(view))view='performance';for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==view;for(const b of document.querySelectorAll('[data-nav]')){if(b.dataset.nav===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}$('breadcrumb').textContent='Overview / '+({performance:'Performance',popups:'Popups',changes:'Changes & learning'}[view]);history.replaceState(null,'','#'+view);if(view==='popups')renderPreview();}
+ function nav(view){if(!['performance','offer','popups','changes'].includes(view))view='performance';for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==view;for(const b of document.querySelectorAll('[data-nav]')){if(b.dataset.nav===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}$('breadcrumb').textContent='Overview / '+({performance:'Performance',offer:'Checkout offer',popups:'Popups',changes:'Changes & learning'}[view]);history.replaceState(null,'','#'+view);$('badge').hidden=view==='offer';window.dispatchEvent(new Event('ark-workspace-view'));if(view==='popups')renderPreview();}
  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
  $('mobileLock').onclick=()=>$('logout').click();
  document.querySelector('.wordmark').onclick=e=>{e.preventDefault();nav('performance');};
@@ -41,5 +41,5 @@
  }
  $('export').onclick=()=>{if(!data){$('observations').textContent='Open Performance and load a report first.';return;}const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),period,snapshot:manifest,report:data,interpretation:'Observed counts; submission rate is requests/views, not confirmed subscriber conversion or causal attribution. No ROI/ROAS.'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ark-popup-report-'+period.start+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  window.ARKDashboardUI={render,openPopup(id){selected=id;step='email';nav('popups');}};
- nav(['performance','popups','changes'].includes(location.hash.slice(1))?location.hash.slice(1):'performance');
+ nav(['performance','offer','popups','changes'].includes(location.hash.slice(1))?location.hash.slice(1):'performance');
 })();
