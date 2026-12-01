@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>ARK · Language suggestion preview</title><style>
 body{margin:0;background:#f5f4ee;color:#172a24;font:16px/1.5 system-ui,sans-serif}main{max-width:52rem;margin:7vh auto;padding:24px}header{background:#075b4c;color:white;padding:12px 24px;font-weight:700}#preview-language,main button{font:inherit;padding:7px;color:#143c32}h1{font-size:clamp(24px,4vw,38px);line-height:1.2}#ArkLangNudge[hidden],#ArkLangNudge [hidden]{display:none!important}
-#ArkLangNudge{position:fixed;z-index:2147482000;inset:auto auto calc(18px + env(safe-area-inset-bottom,0px)) 18px;box-sizing:border-box;width:min(380px,calc(100vw - 36px));max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;padding:16px 18px 8px;background:#fffdf7;color:#172a24;border:1px solid #25463a;border-top:4px solid #075b4c;border-radius:14px;box-shadow:0 3px 0 #143f3224,0 8px 28px #15392b20;font:400 14px/1.4 var(--body-font,Inter,sans-serif)}
+#ArkLangNudge{position:fixed;z-index:2147482000;inset:auto auto calc(18px + env(safe-area-inset-bottom,0px)) 18px;box-sizing:border-box;width:min(424px,calc(100vw - 36px));max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;padding:16px 18px 8px;background:#fffdf7;color:#172a24;border:1px solid #25463a;border-top:4px solid #075b4c;border-radius:14px;box-shadow:0 3px 0 #143f3224,0 8px 28px #15392b20;font:400 14px/1.4 var(--body-font,Inter,sans-serif)}
 #ArkLangNudge *{box-sizing:border-box}
 #ArkLangNudge .ark-market-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 #ArkLangNudge h2{font:600 23px/1.15 var(--heading-font,Oswald,sans-serif);color:#104c40;margin:0;letter-spacing:0;text-transform:none}
@@ -8,7 +8,38 @@ body{margin:0;background:#f5f4ee;color:#172a24;font:16px/1.5 system-ui,sans-seri
 #ArkLangNudge .ark-market-close{border:0;background:transparent;font:400 26px/1 sans-serif;min-width:44px;height:44px;margin:-6px -9px -6px 0}
 #ArkLangNudge .ark-market-fields,#ArkLangNudge .ark-market-actions{display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);gap:8px;align-items:end}
 #ArkLangNudge label{font:600 12px/1.35 var(--body-font,Inter,sans-serif);display:block;min-width:0;color:#365748}
-#ArkLangNudge select{appearance:auto;-webkit-appearance:menulist;width:100%;height:44px;margin-top:4px;padding:0 5px;background:#fff;border:1px solid #a9b8ae;border-radius:7px;color:#162c23;font-size:16px;font-weight:400}
+#ArkLangNudge .ark-market-select {
+  position:relative; display:block; margin-top:5px;
+}
+#ArkLangNudge .ark-market-select::after {
+  content:""; position:absolute; inset-inline-end:16px; top:50%;
+  width:7px; height:7px; border:solid #365748; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-70%) rotate(45deg); pointer-events:none;
+}
+#ArkLangNudge select {
+  appearance:none; -webkit-appearance:none; display:block; width:100%; min-width:0;
+  height:46px; padding-block:0; padding-inline:var(--ark-select-start,13px) 38px;
+  background:#fff; border:1px solid #aabbb0; border-radius:9px; color:#172e25;
+  font-size:16px; font-weight:400; line-height:1.25; text-overflow:ellipsis;
+}
+@media (hover:hover) {
+  #ArkLangNudge select:hover {border-color:#668172}
+}
+#ArkLangNudge .ark-market-language::before {
+  content:""; position:absolute; inset-inline-start:13px; top:50%; width:20px; height:15px;
+  transform:translateY(-50%); border-radius:3px; background:var(--ark-language-flag,none) center/cover no-repeat;
+  pointer-events:none;
+}
+#ArkLangNudge .ark-market-language:has(option[value="en"]:checked) {--ark-select-start:42px; --ark-language-flag:url("https://cdn.shopify.com/static/images/flags/gb.svg")}
+#ArkLangNudge .ark-market-language:has(option[value="de"]:checked) {--ark-select-start:42px; --ark-language-flag:url("https://cdn.shopify.com/static/images/flags/de.svg")}
+#ArkLangNudge .ark-market-language:has(option[value="fr"]:checked) {--ark-select-start:42px; --ark-language-flag:url("https://cdn.shopify.com/static/images/flags/fr.svg")}
+#ArkLangNudge .ark-market-language:has(option[value="es"]:checked) {--ark-select-start:42px; --ark-language-flag:url("https://cdn.shopify.com/static/images/flags/es.svg")}
+#ArkLangNudge .ark-market-language:has(option[value="it"]:checked) {--ark-select-start:42px; --ark-language-flag:url("https://cdn.shopify.com/static/images/flags/it.svg")}
+#ArkLangNudge .ark-market-language:has(option[value="sv"]:checked) {--ark-select-start:42px; --ark-language-flag:url("https://cdn.shopify.com/static/images/flags/se.svg")}
+@media (forced-colors:active) {
+  #ArkLangNudge select {appearance:auto; padding-inline:10px}
+  #ArkLangNudge .ark-market-select::before,#ArkLangNudge .ark-market-select::after {display:none}
+}
 #ArkLangNudge .ark-market-actions{grid-template-columns:1fr 1fr;align-items:stretch;margin-top:12px}
 #ArkLangNudge .ark-market-actions button{border:1px solid #b9c7bd;border-radius:8px;min-height:44px;padding:7px 8px;background:transparent;line-height:1.2;font-weight:600}
 #ArkLangNudge #ArkLangNudgeApply{background:#075b4c;border-color:#075b4c;color:#fff}
@@ -27,10 +58,10 @@ html.drawer-right-opened #ArkLangNudge,body:has(.drawer.open,.modal.modal--visib
   </div>
   <form>
     <div class="ark-market-fields">
-      <label>Language<select id="ArkLangNudgeLanguage" required></select></label>
-      <label>Deliver to<select id="ArkLangNudgeCountry" required>
+      <label>Language<span class="ark-market-select ark-market-language"><select id="ArkLangNudgeLanguage" required></select></span></label>
+      <label>Deliver to<span class="ark-market-select"><select id="ArkLangNudgeCountry" required>
         
-      </select></label>
+      </select></span></label>
     </div>
     <div class="ark-market-actions">
       <button type="submit" id="ArkLangNudgeApply">Apply changes</button>
