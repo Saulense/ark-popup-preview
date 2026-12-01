@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ARK · Popup workspace</title><link rel="stylesheet" href="dashboard-base.css?v=7"><link rel="stylesheet" href="workspace.css?v=7"><script src="dashboard-config.js?v=7" defer></script><script src="workspace.js?v=offer1" defer></script><script src="checkout-offer.js?v=1" defer></script><script src="dashboard.js?v=offer1" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ARK · Popup workspace</title><link rel="stylesheet" href="dashboard-base.css?v=7"><link rel="stylesheet" href="workspace.css?v=offer-revenue1"><script src="dashboard-config.js?v=7" defer></script><script src="workspace.js?v=offer1" defer></script><script src="checkout-offer.js?v=2" defer></script><script src="dashboard.js?v=offer1" defer></script></head>
 <body class="locked">
 <div id="lock" class="modal"><form id="lockForm" class="lockbox"><span class="eyeline">ARK OF SWEDEN</span><h2>Your popup workspace</h2><p>Performance, designs and improvements. Together.</p><label for="code">Team access code</label><input id="code" type="password" autocomplete="off" required><button class="button primary">Open workspace →</button><p id="lockError" role="alert"></p><small>Secure reporting · No customer contact details</small></form></div>
 <aside class="sidebar"><a class="wordmark" href="#performance" aria-label="ARK popup workspace">ARK<span>OF SWEDEN</span></a><p class="nav-label">POPUP WORKSPACE</p><nav aria-label="Workspace"><button data-nav="performance" aria-current="page"><span>◫</span> Performance</button><button data-nav="offer">Checkout offer</button><button data-nav="popups"><span>▣</span> Popups</button><button data-nav="changes"><span>↗</span> Changes & learning</button></nav><div class="sidebar-bottom"><span class="status-dot"></span> Connected reporting<p>Storefront settings are read-only here.</p><button id="logout" class="button">Lock workspace</button></div></aside>
@@ -21,12 +21,18 @@
 <div class="toolbar"><div class="presets" id="offerPeriods" role="group" aria-label="Offer reporting period"><button data-period="1" aria-pressed="false">Today</button><button data-period="7" aria-pressed="true">7 days</button><button data-period="30" aria-pressed="false">30 days</button><button data-period="90" aria-pressed="false">90 days</button><button data-period="all" aria-pressed="false">Since tracking began</button><button data-period="custom" aria-pressed="false">Custom</button></div>
 <form id="offerDates" hidden><label>From <input type="date" id="offerStart" required></label> <label>To <input type="date" id="offerEnd" required></label> <button class="button">Apply</button></form></div>
 <p class="fresh" id="offerStatus" role="status"></p>
-<div class="metrics"><div class="metric"><div class="label">Shown</div><div class="value" data-offer-count="shown">—</div><small>Carts that saw the offer</small></div><div class="metric"><div class="label">Declined</div><div class="value" data-offer-count="declined">—</div><small>Decline, close or Escape</small></div><div class="metric"><div class="label">Timed out</div><div class="value" data-offer-count="expired">—</div><small>Timer reached zero</small></div><div class="metric featured"><div class="label">Accepted</div><div class="value" data-offer-count="accepted">—</div><small>Add-on confirmed in cart</small></div></div>
+<div class="metrics offer-metrics">
+  <div class="metric featured offer-headline"><div class="label">Paid offer revenue</div><div class="value" id="offerRevenue">—</div><small>ARK Drops add-on only · after discounts, before refunds</small></div>
+  <div class="metric offer-headline"><div class="label">Paid orders with the offer</div><div class="value" data-offer-count="orders">—</div><small>Payment confirmed by Shopify</small></div>
+  <div class="metric"><div class="label">Shown</div><div class="value" data-offer-count="shown">—</div><small>Tracked carts that saw the offer</small></div>
+  <div class="metric"><div class="label">Accepted</div><div class="value" data-offer-count="accepted">—</div><small>Add-on added to cart</small></div>
+  <div class="metric"><div class="label">Declined</div><div class="value" data-offer-count="declined">—</div><small>Decline, close or Escape</small></div>
+  <div class="metric"><div class="label">Timed out</div><div class="value" data-offer-count="expired">—</div><small>Timer reached zero</small></div>
+</div>
 <p class="info">Each tracked cart counts once when the offer appears. Its later choice stays with that display date. Closing the offer counts as declining. Browser figures require analytics consent and can miss blocked events. Preview tests are excluded.</p>
-<section class="panel"><div class="panel-head"><h2>Paid orders</h2></div><div class="table-scroll"><table><tbody>
-<tr><th scope="row">Orders with the offer</th><td data-offer-count="orders">—</td></tr>
+<section class="panel"><div class="panel-head"><h2>Sales details</h2></div><div class="table-scroll"><table><tbody>
 <tr><th scope="row">Add-on bottles sold</th><td data-offer-count="bottles">—</td></tr>
-<tr><th scope="row">Add-on sales</th><td id="offerSales">—</td></tr>
+<tr><th scope="row">Revenue by checkout currency</th><td id="offerSales">—</td></tr>
 <tr><th scope="row">Tracked displays that led to a paid order</th><td id="offerConversion">—</td></tr>
 </tbody></table></div><p class="sub">Shopify confirms payment. Orders and sales use the order date and include only marked add-on bottles, after line discounts and before refunds. Each currency is reported separately. Conversion links paid bottles to tracked displays.</p></section>
 <p class="fresh" id="offerStamp"></p></section>
